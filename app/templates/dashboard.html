@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<title>{% block title %}Dashboard{% endblock %}</title>
+
+<!-- Adicione Plotly -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<!-- Arquivo JS personalizado -->
+<script src="{{ url_for('static', filename='scripts/dashboard.js') }}"></script>
+
+<div class="flex-1 flex flex-col overflow-y-auto"> <!-- Permitir rolagem vertical -->
+
+    <!-- Alertas para Estoque Baixo e Produtos Inativos -->
+    {% if alertas_estoque_baixo %}
+        <div class="p-4 mb-4 bg-custom text-white rounded-md">
+            <strong>Atenção!</strong> Alguns produtos estão com estoque no limite mínimo. Verifique a lista abaixo.
+        </div>
+    {% endif %}
+
+    {% if alertas_produtos_inativos %}
+        <div class="p-4 mb-4 bg-custom text-white rounded-md">
+            <strong>Atenção!</strong> Existem produtos com status "Inativo". Verifique a lista abaixo.
+        </div>
+    {% endif %}
+
+    <!-- Visão geral do desempenho -->
+    <section class="bg-white p-6 rounded-md shadow mb-6">
+        <h2 class="text-xl font-semibold mb-4">Visão Geral do Desempenho</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="p-4 bg-custom rounded-md">
+                <h3 class="text-sm font-semibold text-white">Total de Entradas</h3>
+                <p class="text-2xl font-bold text-white">{{ total_entradas }}</p>
+            </div>
+            <div class="p-4 bg-custom rounded-md">
+                <h3 class="text-sm font-semibold text-white">Total de Saídas</h3>
+                <p class="text-2xl font-bold text-white">{{ total_saidas }}</p>
+            </div>
+            <div class="p-4 bg-custom rounded-md">
+                <h3 class="text-sm font-semibold text-white">Total de Quebras</h3>
+                <p class="text-2xl font-bold text-white">{{ total_quebras }}</p>
+            </div>
+            <div class="p-4 bg-custom rounded-md">
+                <h3 class="text-sm font-semibold text-white">Total de Transferências</h3>
+                <p class="text-2xl font-bold text-white">{{ total_transferencias }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gráfico -->
+    <section class="bg-white p-6 rounded-md shadow">
+        <h2 class="text-xl font-semibold mb-4">Movimentações de Estoque</h2>
+        <div id="graficoMovimentacoes" class="w-full h-96"></div>
+    </section>
+
+    <!-- Produtos mais vendidos e com baixo estoque -->
+    <section class="bg-custom2 p-6 rounded-md shadow mb-6">
+        <h2 class="text-xl font-semibold mb-4">Produtos em Mais e Menos Vendidos</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Produtos mais vendidos -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Produtos Mais Vendidos</h3>
+                <ul>
+                    {% for produto in produtos_mais_vendidos %}
+                        <li class="flex justify-between mb-2">
+                            <span>{{ produto.nome }}</span>
+                            <span>{{ produto.total_vendas }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Produtos menos vendidos -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Produtos Menos Vendidos</h3>
+                <ul>
+                    {% for produto in produtos_menos_vendidos %}
+                        <li class="flex justify-between mb-2">
+                            <span>{{ produto.nome }}</span>
+                            <span>{{ produto.total_vendas }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos Inativos -->
+    <section class="bg-white p-6 rounded-md shadow mb-6">
+        <h2 class="text-xl font-semibold mb-4">Produtos Inativos</h2>
+        <ul>
+            {% for produto in produtos_inativos %}
+                <li class="flex justify-between mb-2">
+                    <span>{{ produto.nome }}</span>
+                    <span class="text-red-500">Inativo</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <!-- Estoque Máximo e Mínimo -->
+    <section class="bg-white p-6 rounded-md shadow mb-6">
+        <h2 class="text-xl font-semibold mb-4">Estoque Máximo e Mínimo</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Produtos no estoque mínimo -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Produtos no Estoque Mínimo</h3>
+                <ul>
+                    {% for produto in produtos_minimo %}
+                        <li class="flex justify-between mb-2">
+                            <span>{{ produto.nome }}</span>
+                            <span>{{ produto.stock_minimo }} unidades</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Produtos no estoque máximo -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Produtos no Estoque Máximo</h3>
+                <ul>
+                    {% for produto in produtos_maximo %}
+                        <li class="flex justify-between mb-2">
+                            <span>{{ produto.nome }}</span>
+                            <span>{{ produto.stock_maximo }} unidades</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

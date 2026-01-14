@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<title>{% block title %}Adicionar Produto{% endblock %}</title>
+<div class="flex flex-col space-y-6">
+
+  <!-- Flash Messages -->
+  <div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-4" role="alert">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Adicionar Produto -->
+  <div class="bg-white shadow rounded-lg p-4">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-semibold">Adicionar/Alterar Produto</h3>
+    </div>
+
+    <!-- Formulário -->
+    <form method="POST" action="{{ url_for('main.add_product') }}">
+      {{ form.hidden_tag() }}
+      
+      <div class="mb-4">
+        {{ form.nome.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.nome(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.nome.errors %}
+          <span class="text-sm text-red-600">{{ form.nome.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.descricao.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.descricao(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.descricao.errors %}
+          <span class="text-sm text-red-600">{{ form.descricao.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.categoria.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.categoria(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.categoria.errors %}
+          <span class="text-sm text-red-600">{{ form.categoria.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.stock_maximo.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.stock_maximo(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.stock_maximo.errors %}
+          <span class="text-sm text-red-600">{{ form.stock_maximo.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.stock_atual.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.stock_atual(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.stock_atual.errors %}
+          <span class="text-sm text-red-600">{{ form.stock_atual.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.stock_encomenda.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.stock_encomenda(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.stock_encomenda.errors %}
+          <span class="text-sm text-red-600">{{ form.stock_encomenda.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.stock_minimo.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.stock_minimo(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.stock_minimo.errors %}
+          <span class="text-sm text-red-600">{{ form.stock_minimo.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.ultimo_preco_compra.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.ultimo_preco_compra(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.ultimo_preco_compra.errors %}
+          <span class="text-sm text-red-600">{{ form.ultimo_preco_compra.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.preco_medio_compra.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.preco_medio_compra(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.preco_medio_compra.errors %}
+          <span class="text-sm text-red-600">{{ form.preco_medio_compra.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.iva.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.iva(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.iva.errors %}
+          <span class="text-sm text-red-600">{{ form.iva.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.status_stock.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.status_stock(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.status_stock.errors %}
+            <span class="text-sm text-red-600">{{ form.status_stock.errors[0] }}</span>
+        {% endif %}
+    </div>
+
+      <div class="mb-4">
+        {{ form.data_adicao.label(class_="block text-sm font-medium text-gray-700") }}
+        {{ form.data_adicao(class_="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500") }}
+        {% if form.data_adicao.errors %}
+          <span class="text-sm text-red-600">{{ form.data_adicao.errors[0] }}</span>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#B66E7A] hover:bg-[#A05B6A] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#B66E7A]">
+        Adicionar/Alterar Produto
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

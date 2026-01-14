@@ -1,0 +1,46 @@
+/* Aplicando a fonte globalmente ao documento */
+body {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Configurações de estilo para o sidebar */
+.sidebar {
+  background-color: #E16463;
+  color: #FFFFFF;
+}
+
+.sidebar .logo {
+  color: #FFFFFF;
+  font-size: 1.25rem; /* Tamanho da fonte do logo */
+  font-weight: bold;
+}
+
+.sidebar ul li {
+  color: #FFFFFF;
+  font-size: 1.1rem; /* Tamanho da fonte dos itens do menu */
+  font-weight: bold; /* Negrito */
+}
+
+.sidebar ul li.active,
+.sidebar ul li:hover {
+  background-color: #D8554E;
+  cursor: pointer;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Corinthia&display=swap');
+
+.font-Cormorant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.font-Corinthia {
+    font-family: 'Corinthia', cursive;
+}
+
+/* Configurações de estilo para elementos personalizados */
+.bg-custom {
+  background-color: #DC8988;
+  color: #FFFFFF; /* Texto branco para contraste */
+  border-radius: 0.375rem; /* Bordas arredondadas */
+  padding: 1rem; /* Espaçamento interno */
+}

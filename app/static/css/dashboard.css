@@ -1,0 +1,37 @@
+/* Aplicando a fonte globalmente ao documento */
+body {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Configurações de estilo para o sidebar */
+.sidebar {
+  background-color: #E16463;
+  color: #FFFFFF;
+}
+
+.sidebar .logo {
+  color: #FFFFFF;
+  font-size: 1.25rem; /* Tamanho da fonte do logo */
+  font-weight: bold;
+}
+
+.sidebar ul li {
+  color: #FFFFFF;
+  font-size: 1.1rem; /* Tamanho da fonte dos itens do menu */
+  font-weight: bold; /* Negrito */
+}
+
+.sidebar ul li.active,
+.sidebar ul li:hover {
+  background-color: #D8554E;
+  cursor: pointer;
+}
+
+.bg-custom {
+  background-color: #DC8988; 
+}
+
+.bg-custom2 {
+  background-color: #F4C4C3; 
+}
+

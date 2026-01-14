@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<title>{% block title %}Página Inicial{% endblock %}</title>
+<div class="grid grid-cols-1 gap-6 text-center">
+  <!-- Logo Section -->
+  <div class="logo-section mb-6">
+    <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="Imagem representativa" class="logo-image mx-auto w-80 h-auto">
+</div>
+  <!-- Text Section -->
+  <div class="text-section">
+      <h1 class="text-5xl font-light">
+          <span class="font-Cormorant">BELEZA</span>
+          <span class="font-Corinthia">natural,</span>
+      </h1>
+      <h1 class="text-5xl font-light">
+          <span class="font-Cormorant">CONSUMO</span>
+          <span class="font-Corinthia">consciente</span>
+      </h1>
+      <p class="text-lg mt-4">
+        Este é o lema que norteia a Beleza Ltda, sintetizando nosso compromisso com o desenvolvimento de produtos que valorizam a saúde e o bem-estar dos consumidores enquanto preservam o meio ambiente. Acreditamos que é possível promover a beleza de forma harmoniosa, utilizando ingredientes da natureza e respeitando o equilíbrio do planeta em cada etapa de nossa cadeia produtiva.
+      </p>
+  </div>
+</div>
+
+{% endblock %}

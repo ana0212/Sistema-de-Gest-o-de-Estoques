@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<title>{% block title %}Movimentações{% endblock %}</title>
+
+<div class="flex-1 flex flex-col overflow-hidden">
+  <header class="flex justify-between items-center p-6">
+    <div class="flex items-center space-x-4 lg:space-x-6">
+      <button class="text-gray-500 focus:outline-none lg:hidden">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+  
+  <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+    <div class="container mx-auto px-6 py-8">
+      <!-- Alinhando o título com o botão para adicionar nova movimentação -->
+      <div class="flex justify-between mb-4 items-center">
+        <h2 class="text-2xl font-semibold text-gray-800">Histórico de Movimentações</h2>
+        <a href="{{ url_for('main.form_catalog_management') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#B66E7A] hover:bg-[#A05B6A] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#B66E7A]">
+          Adicionar Nova Movimentação
+        </a>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-x-auto">
+        <table class="min-w-full bg-white">
+          <thead>
+            <tr>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">ID</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Tipo</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Produto</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Quantidade</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Local Origem</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Local Destino</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Observações</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Data Movimentação</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Data Registro</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for movimentacao in movimentacoes %}
+            <tr class="border-b hover:bg-[#F4C4C3]">
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.movimentacoes_id }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.tipo.value }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.produto.nome }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.quantidade }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.local_origem.nome }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.local_destino.nome or 'N/A' }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.observacoes }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.data_movimentacao.strftime('%Y-%m-%d') }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ movimentacao.data_registo.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Controles de Paginação -->
+      <div class="flex justify-between items-center mt-6">
+        <button 
+          class="px-4 py-2 bg-gray-300 rounded-md cursor-pointer" 
+          onclick="window.location.href='{{ url_for('main.catalog_management', page=page-1) }}'" 
+          {% if page == 1 %} disabled {% endif %}
+        >
+          Anterior
+        </button>
+
+        <span class="text-sm text-gray-700">Página {{ page }} de {{ total_pages }}</span>
+
+        <button 
+          class="px-4 py-2 bg-gray-300 rounded-md cursor-pointer" 
+          onclick="window.location.href='{{ url_for('main.catalog_management', page=page+1) }}'" 
+          {% if page == total_pages %} disabled {% endif %}
+        >
+          Próxima
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Importando o JavaScript externo -->
+  <script src="{{ url_for('static', filename='scripts/catalog_management.js') }}"></script>
+</div>
+{% endblock %}

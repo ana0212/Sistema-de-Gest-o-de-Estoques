@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<title>{% block title %}Catálogo de Produtos{% endblock %}</title>
+
+<div class="flex-1 flex flex-col overflow-hidden">
+  <header class="flex justify-between items-center p-6">
+    <div class="flex items-center space-x-4 lg:space-x-6">
+      <button class="text-gray-500 focus:outline-none lg:hidden">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+  <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+    <div class="container mx-auto px-6 py-4">
+      <!-- Título e Botão para adicionar novo produto -->
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800">Lista de Produtos</h2>
+        <a href="{{ url_for('main.add_product') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#B66E7A] hover:bg-[#A05B6A] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#B66E7A]">
+          Adicionar/Alterar Produto
+        </a>
+      </div>
+
+      <div class="bg-white shadow-md rounded-lg overflow-x-auto">
+        <table class="min-w-full bg-white">
+          <!-- Cabeçalho da Tabela -->
+          <thead>
+            <tr>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">
+                <input type="checkbox" class="form-checkbox" onclick="toggleAllCheckboxes(this)">
+              </th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">ID</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Nome</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Descrição</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Categoria</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Stock Máximo</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Stock Atual</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Stock de Encomenda</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Stock Mínimo</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Último Preço de Compra</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Preço Médio de Compra</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">IVA</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Status no Stock</th>
+              <th class="py-2 px-4 header-bg text-gray-600 text-sm uppercase font-bold">Data de Adição</th>
+            </tr>
+          </thead>
+          <!-- Corpo da Tabela -->
+          <tbody>
+            {% for produto in produtos %}
+            <tr class="border-b hover:bg-[#F4C4C3]">
+              <td class="py-2 px-4 text-sm text-gray-700">
+                <input type="checkbox" class="form-checkbox" onclick="toggleHighlight(this)">
+              </td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.produto_id }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.nome }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.descricao }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.categoria }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.stock_maximo }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.stock_atual }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.stock_encomenda }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.stock_minimo }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.ultimo_preco_compra }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.preco_medio_compra }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.iva }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.status_stock.value }}</td>
+              <td class="py-2 px-4 text-sm text-gray-700">{{ produto.data_adicao.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <!-- Controles de Paginação -->
+      <div class="flex justify-between items-center mt-6">
+        <button 
+          class="px-4 py-2 bg-gray-300 rounded-md cursor-pointer" 
+          onclick="window.location.href='{{ url_for('main.product_catalog', page=page-1) }}'" 
+          {% if page == 1 %} disabled {% endif %}
+        >
+          Anterior
+        </button>
+        
+        <span class="text-sm text-gray-700">Página {{ page }} de {{ total_pages }}</span>
+
+        <button 
+          class="px-4 py-2 bg-gray-300 rounded-md cursor-pointer" 
+          onclick="window.location.href='{{ url_for('main.product_catalog', page=page+1) }}'"
+          {% if page == total_pages %} disabled {% endif %}
+        >
+          Próxima
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Importando o JavaScript externo -->
+  <script src="{{ url_for('static', filename='scripts/product_catalog.js') }}"></script>
+</div>
+{% endblock %}
